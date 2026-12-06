@@ -209,12 +209,12 @@ void OrderEntry::operator()(Trace<server::oms::Batch> const &) {
 }
 
 void OrderEntry::operator()(
-    Trace<CreateOrder> const &event, server::oms::Order const &order, server::oms::RefData const &ref_data, std::string_view const &request_id) {
+    Trace<server::oms::Create> const &event, server::oms::Order const &order, server::oms::RefData const &ref_data, std::string_view const &request_id) {
   create_order(event, order, ref_data, request_id);
 }
 
 void OrderEntry::operator()(
-    Trace<ModifyOrder> const &event,
+    Trace<server::oms::Modify> const &event,
     server::oms::Order const &order,
     server::oms::RefData const &ref_data,
     std::string_view const &request_id,
@@ -223,7 +223,7 @@ void OrderEntry::operator()(
 }
 
 void OrderEntry::operator()(
-    Trace<CancelOrder> const &event,
+    Trace<server::oms::Cancel> const &event,
     server::oms::Order const &order,
     server::oms::RefData const &ref_data,
     std::string_view const &request_id,
@@ -269,7 +269,7 @@ void OrderEntry::operator()(Trace<web::rest::Latency> const &event) {
 // create-order
 
 void OrderEntry::create_order(
-    Trace<CreateOrder> const &event, server::oms::Order const &order, server::oms::RefData const &ref_data, std::string_view const &request_id) {
+    Trace<server::oms::Create> const &event, server::oms::Order const &order, server::oms::RefData const &ref_data, std::string_view const &request_id) {
   profile_.create_order([&]() {
     if (!ready()) {
       throw server::oms::NotReady{"not ready"sv};
@@ -355,7 +355,7 @@ void OrderEntry::create_order_ack(Trace<web::rest::Response> const &event, uint8
 // modify-order
 
 void OrderEntry::modify_order(
-    Trace<ModifyOrder> const &event,
+    Trace<server::oms::Modify> const &event,
     server::oms::Order const &order,
     server::oms::RefData const &ref_data,
     std::string_view const &request_id,
@@ -445,7 +445,7 @@ void OrderEntry::modify_order_ack(Trace<web::rest::Response> const &event, uint8
 // cancel-order
 
 void OrderEntry::cancel_order(
-    Trace<CancelOrder> const &event,
+    Trace<server::oms::Cancel> const &event,
     server::oms::Order const &order,
     server::oms::RefData const &ref_data,
     std::string_view const &request_id,
